@@ -53,8 +53,14 @@ header span {
   font-size: 14px;
   color: #515c71;
 }
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
 main {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -196,4 +202,84 @@ textarea {
 .error {
   color: #95271e;
   margin: 0 0 8px;
+}
+.task-panel {
+  width: clamp(250px, 28vw, 350px);
+  border-left: 1px solid #e3e6ed;
+  background: #fff;
+  padding: 25px 22px;
+  overflow: auto;
+}
+.task-panel summary {
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 650;
+  padding: 5px 0;
+}
+.task-panel summary small,
+.task-group h2 small {
+  color: #566780;
+  font-size: 12px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+.task-panel p,
+.task-group {
+  margin: 20px 0 0;
+}
+.task-panel p {
+  color: #566780;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.task-group h2 {
+  color: #40516a;
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+.task-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.task-group li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #edf0f6;
+  font-size: 15px;
+}
+.task-group li::before {
+  content: "○";
+  color: #3452b3;
+}
+.finished li {
+  color: #596576;
+  text-decoration: line-through;
+}
+.finished li::before {
+  content: "✓";
+  color: #287758;
+}
+@media (max-width: 799px) {
+  .workspace {
+    flex-direction: column-reverse;
+  }
+  .task-panel {
+    width: 100%;
+    padding: 7px 18px;
+    border: 0;
+    border-bottom: 1px solid #e3e6ed;
+    max-height: 32dvh;
+    flex-shrink: 0;
+  }
+  .task-panel summary {
+    font-size: 15px;
+  }
+  .task-group,
+  .task-panel p {
+    margin: 8px 0;
+  }
 }
